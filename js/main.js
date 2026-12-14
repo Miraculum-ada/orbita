@@ -10,12 +10,23 @@
   /* ---------- Хранилище ---------- */
   var KEY = 'orbita.passport';
 
+  /* Данные из localStorage считаем недоверенными: берём только известные
+     штампы и строки ограниченной длины, всё остальное отбрасываем. */
   function load() {
+    var clean = { name: '', stamps: {} };
     try {
       var data = JSON.parse(localStorage.getItem(KEY));
-      if (data && typeof data === 'object' && data.stamps) return data;
+      if (data && typeof data === 'object') {
+        if (typeof data.name === 'string') clean.name = data.name.slice(0, 40);
+        if (data.stamps && typeof data.stamps === 'object') {
+          window.ORBITA_DATA.stamps.forEach(function (s) {
+            var value = data.stamps[s.id];
+            if (typeof value === 'string' && !isNaN(Date.parse(value))) clean.stamps[s.id] = value;
+          });
+        }
+      }
     } catch (e) { /* хранилище недоступно: работаем без сохранения */ }
-    return { name: '', stamps: {} };
+    return clean;
   }
 
   function save(data) {
@@ -74,7 +85,7 @@
   window.Orbita = {
     award: award,
     getState: function () { return state; },
-    setName: function (name) { state.name = name; save(state); },
+    setName: function (name) { state.name = String(name).slice(0, 40); save(state); },
     reset: function () { state = { name: '', stamps: {} }; save(state); renderCount(); },
     earnedCount: earnedCount,
     reduceMotion: reduceMotion

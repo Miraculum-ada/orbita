@@ -7,15 +7,10 @@
   <meta name="description" content="Подготовка к космическому полёту: тест на допуск и калькулятор стоимости.">
   <meta name="theme-color" content="#12142e">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-  <script>
-    /* тема применяется до отрисовки, чтобы страница не мигала */
-    (function () {
-      var d = document.documentElement, t = 'dark';
-      d.classList.add('js');
-      try { t = localStorage.getItem('orbita.theme') || 'dark'; } catch (e) {}
-      d.dataset.theme = t === 'light' ? 'light' : 'dark';
-    })();
-  </script>
+  <!-- Политика безопасности: скрипты только из файлов сайта, никаких отправок данных наружу -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <script src="js/theme.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
