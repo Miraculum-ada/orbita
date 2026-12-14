@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 260" role="img" aria-label="Орбитальный корабль «Самрук»">
+  <!-- солнечные панели -->
+  <g fill="#35c9da" stroke="#12142e" stroke-width="2">
+    <path d="M232 30h46v70h-46zM232 160h46v70h-46z"/>
+  </g>
+  <g stroke="#12142e" stroke-width="2" opacity=".55">
+    <path d="M232 53h46M232 76h46M255 30v70M232 183h46M232 206h46M255 160v70"/>
+  </g>
+  <path d="M255 100v60" stroke="#c9cfe6" stroke-width="6"/>
+  <!-- приборный отсек -->
+  <path d="M150 96h150v68H150z" fill="#c9cfe6"/>
+  <path d="M150 140h150v24H150z" fill="#8f97c9"/>
+  <path d="M176 96v68M214 96v68" stroke="#8f97c9" stroke-width="3"/>
+  <!-- сопло -->
+  <path d="M150 112h-18l-22 18 22 18h18z" fill="#3a3f78"/>
+  <path d="M110 130 70 118v24z" fill="#f7c948" opacity=".9"/>
+  <!-- спускаемая капсула -->
+  <path d="M300 86h20c44 6 70 26 82 44-12 18-38 38-82 44h-20z" fill="#f4f6fb"/>
+  <path d="M300 152h66c-14 10-30 18-46 22h-20z" fill="#c9cfe6"/>
+  <path d="M300 86h14v88h-14z" fill="#f7c948"/>
+  <circle cx="346" cy="122" r="12" fill="#12142e" stroke="#35c9da" stroke-width="4"/>
+  <!-- стыковочный узел -->
+  <path d="M402 118h22v24h-22z" fill="#3a3f78"/>
+  <path d="M424 112h8v36h-8z" fill="#35c9da"/>
+  <!-- антенна -->
+  <path d="M190 96 170 60" stroke="#c9cfe6" stroke-width="3"/>
+  <circle cx="168" cy="56" r="7" fill="none" stroke="#f7c948" stroke-width="3"/>
+</svg>

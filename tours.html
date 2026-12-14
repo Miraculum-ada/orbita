@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Маршруты — ORBITA</title>
+  <meta name="description" content="Семь космических маршрутов: орбита Земли, Луна и Марс. Фильтр, цены и программы.">
+  <meta name="theme-color" content="#12142e">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <script>
+    /* тема применяется до отрисовки, чтобы страница не мигала */
+    (function () {
+      var d = document.documentElement, t = 'dark';
+      d.classList.add('js');
+      try { t = localStorage.getItem('orbita.theme') || 'dark'; } catch (e) {}
+      d.dataset.theme = t === 'light' ? 'light' : 'dark';
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Перейти к содержанию</a>
+  <canvas class="stars" aria-hidden="true"></canvas>
+
+  <header class="header">
+    <div class="container header__in">
+      <a class="logo" href="index.html" aria-label="ORBITA, на главную">
+        <svg class="logo__mark" viewBox="0 0 40 40" aria-hidden="true">
+          <circle cx="20" cy="20" r="9" fill="#35c9da"/>
+          <path d="M11.6 23.2a9 9 0 0 0 16.8 0 12 12 0 0 1-16.8 0z" fill="#12142e" opacity=".3"/>
+          <g transform="rotate(-24 20 20)">
+            <ellipse cx="20" cy="20" rx="18" ry="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+            <circle r="2.8" fill="#f7c948">
+              <animateMotion dur="7s" repeatCount="indefinite" path="M38 20a18 6.5 0 1 1-36 0a18 6.5 0 1 1 36 0"/>
+            </circle>
+          </g>
+        </svg>
+        <span class="logo__word">ORBITA</span>
+      </a>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Меню">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav" id="nav" aria-label="Основная навигация">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="index.html">Главная</a></li>
+          <li><a class="nav__link" href="tours.html" aria-current="page">Маршруты</a></li>
+          <li><a class="nav__link" href="fleet.html">Флот</a></li>
+          <li><a class="nav__link" href="training.html">Подготовка</a></li>
+          <li><a class="nav__link" href="contacts.html">Контакты</a></li>
+        </ul>
+        <div class="nav__tools">
+          <a class="passport-chip" href="passport.html">Паспорт <b data-stamp-count>0/6</b></a>
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="Включить светлую тему">
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container page-hero__grid">
+        <div>
+          <h1 class="rise">Маршруты бюро</h1>
+          <p class="lead">Семь путешествий на трёх кораблях. Каждый билет включает подготовку на Байконуре, скафандр и дорогу домой.</p>
+        </div>
+        <div class="orrery" aria-hidden="true">
+          <div class="orrery__ring" style="--inset:0;--dur:40s;--size:34px"><span class="planet planet--mars"></span></div>
+          <div class="orrery__ring" style="--inset:19%;--dur:14s;--size:22px"><span class="planet planet--moon"></span></div>
+          <span class="planet planet--earth orrery__core"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:1rem">
+      <div class="container">
+        <div class="toolbar">
+          <div class="chips" role="group" aria-label="Фильтр по направлению">
+            <button class="chip" type="button" data-filter="all" aria-pressed="true">Все</button>
+            <button class="chip" type="button" data-filter="orbit" aria-pressed="false">Орбита</button>
+            <button class="chip" type="button" data-filter="moon" aria-pressed="false">Луна</button>
+            <button class="chip" type="button" data-filter="mars" aria-pressed="false">Марс</button>
+          </div>
+          <label class="sort">Сначала
+            <select class="select" id="sort">
+              <option value="price-asc">недорогие</option>
+              <option value="price-desc">дорогие</option>
+              <option value="days">короткие</option>
+            </select>
+          </label>
+        </div>
+        <p class="muted" id="tours-count" aria-live="polite"></p>
+        <div class="tours" id="tours"></div>
+        <noscript><p>Каталог маршрутов работает на JavaScript. Включите его в браузере, чтобы увидеть список.</p></noscript>
+      </div>
+    </section>
+
+    <section class="section section--tint">
+      <div class="container cta-band">
+        <div data-reveal>
+          <h2>Не знаете, какой маршрут по силам?</h2>
+          <p class="lead">Пройдите короткий тест и рассчитайте стоимость полёта на странице подготовки.</p>
+        </div>
+        <a class="btn btn--primary" href="training.html" data-reveal>К подготовке</a>
+      </div>
+    </section>
+
+    <dialog class="modal" id="tour-modal" aria-labelledby="modal-title">
+      <div class="modal__head">
+        <span data-m="planet" class="planet" aria-hidden="true"></span>
+        <h2 id="modal-title" data-m="title"></h2>
+        <button class="modal__close" type="button" aria-label="Закрыть">×</button>
+      </div>
+      <div class="modal__body">
+        <p data-m="short"></p>
+        <ul class="ticket__meta" data-m="meta"></ul>
+        <h3>Программа</h3>
+        <ol data-m="program"></ol>
+        <h3>Входит в билет</h3>
+        <ul data-m="included"></ul>
+        <div class="actions">
+          <a class="btn btn--primary" data-m="book" href="contacts.html">Оставить заявку</a>
+        </div>
+      </div>
+    </dialog>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__in">
+        <div>
+          <a class="logo" href="index.html" aria-label="ORBITA, на главную">
+            <svg class="logo__mark" viewBox="0 0 40 40" aria-hidden="true">
+          <circle cx="20" cy="20" r="9" fill="#35c9da"/>
+          <path d="M11.6 23.2a9 9 0 0 0 16.8 0 12 12 0 0 1-16.8 0z" fill="#12142e" opacity=".3"/>
+          <g transform="rotate(-24 20 20)">
+            <ellipse cx="20" cy="20" rx="18" ry="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+            <circle r="2.8" fill="#f7c948">
+              <animateMotion dur="7s" repeatCount="indefinite" path="M38 20a18 6.5 0 1 1-36 0a18 6.5 0 1 1 36 0"/>
+            </circle>
+          </g>
+        </svg>
+            <span class="logo__word">ORBITA</span>
+          </a>
+          <p class="footer__note">Бюро космических путешествий. Старты с космодрома Байконур.</p>
+        </div>
+        <div>
+          <h2>Разделы</h2>
+          <ul>
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="tours.html">Маршруты</a></li>
+          <li><a href="fleet.html">Флот</a></li>
+          <li><a href="training.html">Подготовка</a></li>
+          <li><a href="contacts.html">Контакты</a></li>
+          <li><a href="passport.html">Бортовой паспорт</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Связь</h2>
+          <ul>
+            <li>Кызылординская область, Байконур</li>
+            <li><a href="mailto:start@orbita.example">start@orbita.example</a></li>
+            <li><a href="contacts.html">Оставить заявку</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="footer__copy">© 2026 ORBITA. Учебный проект по дисциплине «Дизайн и анимация сайтов». Маршруты, цены и корабли вымышлены.</p>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/tours.js"></script>
+</body>
+</html>

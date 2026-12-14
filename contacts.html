@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Заявка на полёт — ORBITA</title>
+  <meta name="description" content="Оставьте заявку на космическое путешествие и получите посадочный талон.">
+  <meta name="theme-color" content="#12142e">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <script>
+    /* тема применяется до отрисовки, чтобы страница не мигала */
+    (function () {
+      var d = document.documentElement, t = 'dark';
+      d.classList.add('js');
+      try { t = localStorage.getItem('orbita.theme') || 'dark'; } catch (e) {}
+      d.dataset.theme = t === 'light' ? 'light' : 'dark';
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Перейти к содержанию</a>
+  <canvas class="stars" aria-hidden="true"></canvas>
+
+  <header class="header">
+    <div class="container header__in">
+      <a class="logo" href="index.html" aria-label="ORBITA, на главную">
+        <svg class="logo__mark" viewBox="0 0 40 40" aria-hidden="true">
+          <circle cx="20" cy="20" r="9" fill="#35c9da"/>
+          <path d="M11.6 23.2a9 9 0 0 0 16.8 0 12 12 0 0 1-16.8 0z" fill="#12142e" opacity=".3"/>
+          <g transform="rotate(-24 20 20)">
+            <ellipse cx="20" cy="20" rx="18" ry="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+            <circle r="2.8" fill="#f7c948">
+              <animateMotion dur="7s" repeatCount="indefinite" path="M38 20a18 6.5 0 1 1-36 0a18 6.5 0 1 1 36 0"/>
+            </circle>
+          </g>
+        </svg>
+        <span class="logo__word">ORBITA</span>
+      </a>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Меню">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav" id="nav" aria-label="Основная навигация">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="index.html">Главная</a></li>
+          <li><a class="nav__link" href="tours.html">Маршруты</a></li>
+          <li><a class="nav__link" href="fleet.html">Флот</a></li>
+          <li><a class="nav__link" href="training.html">Подготовка</a></li>
+          <li><a class="nav__link" href="contacts.html" aria-current="page">Контакты</a></li>
+        </ul>
+        <div class="nav__tools">
+          <a class="passport-chip" href="passport.html">Паспорт <b data-stamp-count>0/6</b></a>
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="Включить светлую тему">
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <h1 class="rise">Заявка на полёт</h1>
+        <p class="lead">Заполните форму, и мы подберём стартовое окно. После отправки вы получите посадочный талон.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:1rem">
+      <div class="container contact">
+        <div>
+          <div class="panel" id="form-wrap">
+            <form class="form" id="booking-form" novalidate>
+              <div class="field">
+                <label for="f-name">Имя</label>
+                <input class="input" id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="e-name">
+                <span class="field__error" id="e-name" aria-live="polite"></span>
+              </div>
+              <div class="field">
+                <label for="f-email">Электронная почта</label>
+                <input class="input" id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email">
+                <span class="field__error" id="e-email" aria-live="polite"></span>
+              </div>
+              <div class="field">
+                <label for="f-phone">Телефон <span class="hint">(необязательно)</span></label>
+                <input class="input" id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="+7 700 000 00 00" aria-describedby="e-phone">
+                <span class="field__error" id="e-phone" aria-live="polite"></span>
+              </div>
+              <div class="field">
+                <label for="f-date">Желаемая дата старта</label>
+                <input class="input" id="f-date" name="date" type="date" required aria-describedby="e-date">
+                <span class="field__error" id="e-date" aria-live="polite"></span>
+              </div>
+              <div class="field field--wide">
+                <label for="f-tour">Маршрут</label>
+                <select class="select" id="f-tour" name="tour" required aria-describedby="e-tour">
+                  <option value="">Выберите маршрут</option>
+                </select>
+                <span class="field__error" id="e-tour" aria-live="polite"></span>
+              </div>
+              <div class="field field--wide">
+                <label for="f-message">Вопрос или пожелание <span class="hint">(необязательно)</span></label>
+                <textarea class="textarea" id="f-message" name="message" aria-describedby="e-message"></textarea>
+                <span class="counter" id="message-count">0 / 400</span>
+                <span class="field__error" id="e-message" aria-live="polite"></span>
+              </div>
+              <div class="field field--wide">
+                <label class="check"><input type="checkbox" name="consent" aria-describedby="e-consent"><span>Согласен на обработку данных из этой формы</span></label>
+                <span class="field__error" id="e-consent" aria-live="polite"></span>
+              </div>
+              <div class="field--wide">
+                <button class="btn btn--primary" type="submit">Отправить заявку</button>
+              </div>
+              <p class="form__note">Это учебный проект: данные проверяются в браузере и никуда не передаются.</p>
+            </form>
+          </div>
+
+          <div class="boarding" id="boarding" hidden>
+            <div class="boarding__main">
+              <h2>Заявка отправлена</h2>
+              <dl>
+                <div><dt>Пассажир</dt><dd data-b="name"></dd></div>
+                <div><dt>Маршрут</dt><dd data-b="tour"></dd></div>
+                <div><dt>Дата старта</dt><dd data-b="date"></dd></div>
+                <div><dt>Корабль</dt><dd data-b="ship"></dd></div>
+              </dl>
+              <div class="actions">
+                <button class="btn btn--ghost btn--small" id="again" type="button">Отправить ещё одну</button>
+                <a class="btn btn--ghost btn--small" href="passport.html">Открыть паспорт</a>
+              </div>
+            </div>
+            <div class="boarding__stub">
+              <span>Байконур</span>
+              <div class="boarding__bars" aria-hidden="true"></div>
+              <span data-b="code"></span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="panel">
+          <h2 style="font-size:1.2rem">Как нас найти</h2>
+          <ul class="info-list">
+            <li><span>Офис и центр подготовки</span>Кызылординская область, город Байконур</li>
+            <li><span>Почта</span><a href="mailto:start@orbita.example">start@orbita.example</a></li>
+            <li><span>Приём заявок</span>Ежедневно с 9:00 до 18:00 по времени Астаны</li>
+            <li><span>Ответ на заявку</span>В течение двух рабочих дней</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section section--tint">
+      <div class="container grid-2">
+        <h2 data-reveal>Частые вопросы</h2>
+        <div class="faq" data-reveal>
+          <details>
+            <summary>Нужно ли быть спортсменом?</summary>
+            <p>Нет. Для орбитальных маршрутов достаточно здорового сердца и нормального давления. Требования к лунным и марсианским экспедициям строже, их проверяет медкомиссия.</p>
+          </details>
+          <details>
+            <summary>С какого возраста можно лететь?</summary>
+            <p>С восемнадцати лет. Верхней границы нет: решение принимают врачи по итогам обследования.</p>
+          </details>
+          <details>
+            <summary>Что будет, если старт перенесут?</summary>
+            <p>Погода в степи переменчива, и переносы случаются. Вы остаётесь в гостинице космодрома за счёт бюро и летите в ближайшее стартовое окно.</p>
+          </details>
+          <details>
+            <summary>Можно ли взять с собой личные вещи?</summary>
+            <p>До полутора килограммов на человека. Чаще всего берут фотографии, игрушку-индикатор невесомости и флаг родного города.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__in">
+        <div>
+          <a class="logo" href="index.html" aria-label="ORBITA, на главную">
+            <svg class="logo__mark" viewBox="0 0 40 40" aria-hidden="true">
+          <circle cx="20" cy="20" r="9" fill="#35c9da"/>
+          <path d="M11.6 23.2a9 9 0 0 0 16.8 0 12 12 0 0 1-16.8 0z" fill="#12142e" opacity=".3"/>
+          <g transform="rotate(-24 20 20)">
+            <ellipse cx="20" cy="20" rx="18" ry="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+            <circle r="2.8" fill="#f7c948">
+              <animateMotion dur="7s" repeatCount="indefinite" path="M38 20a18 6.5 0 1 1-36 0a18 6.5 0 1 1 36 0"/>
+            </circle>
+          </g>
+        </svg>
+            <span class="logo__word">ORBITA</span>
+          </a>
+          <p class="footer__note">Бюро космических путешествий. Старты с космодрома Байконур.</p>
+        </div>
+        <div>
+          <h2>Разделы</h2>
+          <ul>
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="tours.html">Маршруты</a></li>
+          <li><a href="fleet.html">Флот</a></li>
+          <li><a href="training.html">Подготовка</a></li>
+          <li><a href="contacts.html">Контакты</a></li>
+          <li><a href="passport.html">Бортовой паспорт</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Связь</h2>
+          <ul>
+            <li>Кызылординская область, Байконур</li>
+            <li><a href="mailto:start@orbita.example">start@orbita.example</a></li>
+            <li><a href="contacts.html">Оставить заявку</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="footer__copy">© 2026 ORBITA. Учебный проект по дисциплине «Дизайн и анимация сайтов». Маршруты, цены и корабли вымышлены.</p>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/contacts.js"></script>
+</body>
+</html>

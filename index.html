@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ORBITA — космические путешествия с Байконура</title>
+  <meta name="description" content="Бюро космических путешествий ORBITA: полёты с Байконура на орбиту, к Луне и на Марс.">
+  <meta name="theme-color" content="#12142e">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <script>
+    /* тема применяется до отрисовки, чтобы страница не мигала */
+    (function () {
+      var d = document.documentElement, t = 'dark';
+      d.classList.add('js');
+      try { t = localStorage.getItem('orbita.theme') || 'dark'; } catch (e) {}
+      d.dataset.theme = t === 'light' ? 'light' : 'dark';
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Перейти к содержанию</a>
+  <canvas class="stars" aria-hidden="true"></canvas>
+
+  <header class="header">
+    <div class="container header__in">
+      <a class="logo" href="index.html" aria-label="ORBITA, на главную">
+        <svg class="logo__mark" viewBox="0 0 40 40" aria-hidden="true">
+          <circle cx="20" cy="20" r="9" fill="#35c9da"/>
+          <path d="M11.6 23.2a9 9 0 0 0 16.8 0 12 12 0 0 1-16.8 0z" fill="#12142e" opacity=".3"/>
+          <g transform="rotate(-24 20 20)">
+            <ellipse cx="20" cy="20" rx="18" ry="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+            <circle r="2.8" fill="#f7c948">
+              <animateMotion dur="7s" repeatCount="indefinite" path="M38 20a18 6.5 0 1 1-36 0a18 6.5 0 1 1 36 0"/>
+            </circle>
+          </g>
+        </svg>
+        <span class="logo__word">ORBITA</span>
+      </a>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Меню">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav" id="nav" aria-label="Основная навигация">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="index.html" aria-current="page">Главная</a></li>
+          <li><a class="nav__link" href="tours.html">Маршруты</a></li>
+          <li><a class="nav__link" href="fleet.html">Флот</a></li>
+          <li><a class="nav__link" href="training.html">Подготовка</a></li>
+          <li><a class="nav__link" href="contacts.html">Контакты</a></li>
+        </ul>
+        <div class="nav__tools">
+          <a class="passport-chip" href="passport.html">Паспорт <b data-stamp-count>0/6</b></a>
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="Включить светлую тему">
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="flight" id="flight" aria-label="Полёт с Байконура на орбиту">
+      <div class="flight__stage">
+        <div class="flight__stars" aria-hidden="true"></div>
+        <div class="flight__sun" aria-hidden="true"></div>
+        <div class="flight__earth" aria-hidden="true"></div>
+
+        <div class="flight__ground" aria-hidden="true">
+          <svg viewBox="0 0 1440 270" preserveAspectRatio="none">
+            <path d="M0 70C300 20 520 90 800 50c300-40 500 10 640-10v230H0z" fill="#d9b56a"/>
+            <path d="M0 112c360-40 700 20 1000-16 200-20 350 4 440-6v180H0z" fill="#b8913f"/>
+            <path d="M0 190c400-30 900 20 1440-10v90H0z" fill="#9a7630"/>
+          </svg>
+        </div>
+        <svg class="flight__yurt" viewBox="0 0 90 60" aria-hidden="true">
+          <path d="M8 60V34c10-4 22-18 37-24 15 6 27 20 37 24v26z" fill="#f4f6fb"/>
+          <path d="M8 34c10-4 22-18 37-24 15 6 27 20 37 24z" fill="#35c9da"/>
+          <path d="M8 40h74" stroke="#f7c948" stroke-width="4"/>
+          <rect x="38" y="40" width="14" height="20" fill="#7a2f1c"/>
+        </svg>
+        <svg class="flight__tower" viewBox="0 0 64 160" fill="none" stroke="#3a3f78" stroke-width="3" aria-hidden="true">
+          <path d="M12 160V8M40 160V8M12 8h28M12 40l28-32M12 40h28M12 72l28-32M12 72h28M12 104l28-32M12 104h28M12 136l28-32M12 136h28M40 30h22M40 96h22"/>
+        </svg>
+
+        <div class="flight__rocket" aria-hidden="true">
+          <svg viewBox="0 0 80 168">
+            <path d="M18 110 2 160l16-10zM62 110l16 50-16-10z" fill="#35c9da"/>
+            <path d="M28 150h24l4 16H24z" fill="#3a3f78"/>
+            <path d="M40 4c18 26 22 66 22 146H18C18 70 22 30 40 4z" fill="#f4f6fb"/>
+            <path d="M40 4c9 13 14 28 17 44H23c3-16 8-31 17-44z" fill="#f7c948"/>
+            <circle cx="40" cy="78" r="10" fill="#12142e" stroke="#35c9da" stroke-width="4"/>
+            <path d="M18 122h44v8H18z" fill="#35c9da"/>
+          </svg>
+          <span class="flight__flame"></span>
+        </div>
+
+        <div class="flight__cloud flight__cloud--1" aria-hidden="true"></div>
+        <div class="flight__cloud flight__cloud--2" aria-hidden="true"></div>
+        <div class="flight__cloud flight__cloud--3" aria-hidden="true"></div>
+        <div class="flight__cloud flight__cloud--4" aria-hidden="true"></div>
+
+        <div class="container flight__captions">
+          <div class="flight__cap is-active" data-from="0" data-to="0.1" data-phase="Старт">
+            <h1 class="rise">Космос начинается в степи</h1>
+            <p>Бюро ORBITA отправляет путешественников с Байконура на орбиту, к Луне и на Марс. Прокрутите страницу вниз, и ракета взлетит.</p>
+            <div class="actions">
+              <a class="btn btn--primary" href="tours.html">Выбрать маршрут</a>
+            </div>
+            <span class="flight__hint"><i aria-hidden="true"></i>Листайте, чтобы стартовать</span>
+          </div>
+          <div class="flight__cap" data-from="0.1" data-to="0.3" data-phase="Отрыв">
+            <h2>Отрыв от стартового стола</h2>
+            <p>Двигатели выходят на полную тягу, и вас мягко вдавливает в кресло. Через сорок секунд облака остаются внизу.</p>
+          </div>
+          <div class="flight__cap" data-from="0.3" data-to="0.5" data-phase="Стратосфера">
+            <h2>Небо темнеет среди дня</h2>
+            <p>На высоте 30 км воздуха уже почти нет, и синева над головой густеет до чернильной. Горизонт заметно изгибается.</p>
+          </div>
+          <div class="flight__cap" data-from="0.5" data-to="0.72" data-phase="Линия Кармана">
+            <h2>Сто километров: вы в космосе</h2>
+            <p>Здесь проходит линия Кармана, условная граница космоса. Двигатели смолкают, и карандаш всплывает из кармана.</p>
+          </div>
+          <div class="flight__cap" data-from="0.72" data-to="1.01" data-phase="Орбита">
+            <h2>Орбита. Земля под вами</h2>
+            <p>Высота 400 км, скорость 7,7 км в секунду. Один виток вокруг планеты занимает полтора часа, и рассвет наступает шестнадцать раз в сутки.</p>
+            <div class="actions">
+              <a class="btn btn--primary" href="tours.html">Выбрать маршрут</a>
+              <a class="btn btn--ghost" href="passport.html">Открыть паспорт</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="flight__alt" aria-hidden="true">
+          <div class="flight__alt-num"><span data-alt>0</span> км</div>
+          <span data-phase>Старт</span>
+          <div class="flight__alt-scale"><i></i></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2 data-reveal>Три направления</h2>
+        <p class="lead" data-reveal>От двухчасового прыжка за границу космоса до экспедиции длиной в два с половиной года.</p>
+        <div class="grid-3" style="margin-top:2rem">
+          <a class="dest" href="tours.html" data-reveal style="--d:0">
+            <span class="planet planet--earth" aria-hidden="true"></span>
+            <h3>Орбита Земли</h3>
+            <p>Невесомость, шестнадцать рассветов в сутки и Казахстан в иллюминаторе.</p>
+            <strong>от 28 млн ₸</strong>
+          </a>
+          <a class="dest" href="tours.html" data-reveal style="--d:1">
+            <span class="planet planet--moon" aria-hidden="true"></span>
+            <h3>Луна</h3>
+            <p>Три дня пути, восход Земли над серым горизонтом и шаги в шесть раз легче земных.</p>
+            <strong>от 1,9 млрд ₸</strong>
+          </a>
+          <a class="dest" href="tours.html" data-reveal style="--d:2">
+            <span class="planet planet--mars" aria-hidden="true"></span>
+            <h3>Марс</h3>
+            <p>Семь месяцев перелёта, голубые закаты и каньон, в котором поместились бы Альпы.</p>
+            <strong>от 14 млрд ₸</strong>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tint">
+      <div class="container">
+        <h2 data-reveal>От заявки до старта</h2>
+        <ol class="steps">
+          <li data-reveal style="--d:0"><h3>Заявка</h3><p>Вы выбираете маршрут и дату. Мы отвечаем в течение двух дней.</p></li>
+          <li data-reveal style="--d:1"><h3>Медкомиссия</h3><p>Обследование в Алматы: сердце, вестибулярный аппарат, давление.</p></li>
+          <li data-reveal style="--d:2"><h3>Подготовка</h3><p>От двух дней до двух лет на Байконуре: центрифуга, скафандр, тренажёр корабля.</p></li>
+          <li data-reveal style="--d:3"><h3>Старт</h3><p>Автобус к ракете на рассвете, традиционная остановка в степи и обратный отсчёт.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2 class="visually-hidden">Космос в цифрах</h2>
+        <dl class="facts">
+          <div data-reveal style="--d:0"><dt>минут длился первый полёт человека, начавшийся на Байконуре</dt><dd><span data-count="108">108</span></dd></div>
+          <div data-reveal style="--d:1"><dt>километров до орбиты станции «Сарыарка»</dt><dd><span data-count="400">400</span></dd></div>
+          <div data-reveal style="--d:2"><dt>рассветов в сутки встречает экипаж на орбите</dt><dd><span data-count="16">16</span></dd></div>
+          <div data-reveal style="--d:3"><dt>маршрутов в расписании бюро</dt><dd><span data-count="7">7</span></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section section--tint">
+      <div class="container cta-band">
+        <div data-reveal>
+          <h2>Заведите бортовой паспорт</h2>
+          <p class="lead">За каждое действие на сайте в паспорте появляется штамп: за выход на орбиту, выбранный маршрут, осмотр флота, тест и заявку. Соберите все шесть и получите звание командира корабля.</p>
+        </div>
+        <a class="btn btn--primary" href="passport.html" data-reveal>Открыть паспорт</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__in">
+        <div>
+          <a class="logo" href="index.html" aria-label="ORBITA, на главную">
+            <svg class="logo__mark" viewBox="0 0 40 40" aria-hidden="true">
+          <circle cx="20" cy="20" r="9" fill="#35c9da"/>
+          <path d="M11.6 23.2a9 9 0 0 0 16.8 0 12 12 0 0 1-16.8 0z" fill="#12142e" opacity=".3"/>
+          <g transform="rotate(-24 20 20)">
+            <ellipse cx="20" cy="20" rx="18" ry="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+            <circle r="2.8" fill="#f7c948">
+              <animateMotion dur="7s" repeatCount="indefinite" path="M38 20a18 6.5 0 1 1-36 0a18 6.5 0 1 1 36 0"/>
+            </circle>
+          </g>
+        </svg>
+            <span class="logo__word">ORBITA</span>
+          </a>
+          <p class="footer__note">Бюро космических путешествий. Старты с космодрома Байконур.</p>
+        </div>
+        <div>
+          <h2>Разделы</h2>
+          <ul>
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="tours.html">Маршруты</a></li>
+          <li><a href="fleet.html">Флот</a></li>
+          <li><a href="training.html">Подготовка</a></li>
+          <li><a href="contacts.html">Контакты</a></li>
+          <li><a href="passport.html">Бортовой паспорт</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Связь</h2>
+          <ul>
+            <li>Кызылординская область, Байконур</li>
+            <li><a href="mailto:start@orbita.example">start@orbita.example</a></li>
+            <li><a href="contacts.html">Оставить заявку</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="footer__copy">© 2026 ORBITA. Учебный проект по дисциплине «Дизайн и анимация сайтов». Маршруты, цены и корабли вымышлены.</p>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

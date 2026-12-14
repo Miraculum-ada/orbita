@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Флот — ORBITA</title>
+  <meta name="description" content="Корабли бюро ORBITA: космоплан «Тулпар», орбитальный «Самрук» и межпланетный «Байтерек».">
+  <meta name="theme-color" content="#12142e">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <script>
+    /* тема применяется до отрисовки, чтобы страница не мигала */
+    (function () {
+      var d = document.documentElement, t = 'dark';
+      d.classList.add('js');
+      try { t = localStorage.getItem('orbita.theme') || 'dark'; } catch (e) {}
+      d.dataset.theme = t === 'light' ? 'light' : 'dark';
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Перейти к содержанию</a>
+  <canvas class="stars" aria-hidden="true"></canvas>
+
+  <header class="header">
+    <div class="container header__in">
+      <a class="logo" href="index.html" aria-label="ORBITA, на главную">
+        <svg class="logo__mark" viewBox="0 0 40 40" aria-hidden="true">
+          <circle cx="20" cy="20" r="9" fill="#35c9da"/>
+          <path d="M11.6 23.2a9 9 0 0 0 16.8 0 12 12 0 0 1-16.8 0z" fill="#12142e" opacity=".3"/>
+          <g transform="rotate(-24 20 20)">
+            <ellipse cx="20" cy="20" rx="18" ry="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+            <circle r="2.8" fill="#f7c948">
+              <animateMotion dur="7s" repeatCount="indefinite" path="M38 20a18 6.5 0 1 1-36 0a18 6.5 0 1 1 36 0"/>
+            </circle>
+          </g>
+        </svg>
+        <span class="logo__word">ORBITA</span>
+      </a>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Меню">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav" id="nav" aria-label="Основная навигация">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="index.html">Главная</a></li>
+          <li><a class="nav__link" href="tours.html">Маршруты</a></li>
+          <li><a class="nav__link" href="fleet.html" aria-current="page">Флот</a></li>
+          <li><a class="nav__link" href="training.html">Подготовка</a></li>
+          <li><a class="nav__link" href="contacts.html">Контакты</a></li>
+        </ul>
+        <div class="nav__tools">
+          <a class="passport-chip" href="passport.html">Паспорт <b data-stamp-count>0/6</b></a>
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="Включить светлую тему">
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <h1 class="rise">Три корабля бюро</h1>
+        <p class="lead">Корабли названы в честь существ из казахских легенд: крылатого коня, вещей птицы и древа, соединяющего землю с небом.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:1rem">
+      <div class="container">
+        <div class="slider" tabindex="0" role="region" aria-roledescription="карусель" aria-label="Корабли бюро">
+          <div class="slider__viewport">
+            <div class="slider__track">
+              <article class="slide" data-name="Тулпар">
+                <div class="slide__art"><img src="img/tulpar.svg" width="480" height="260" alt="Космоплан «Тулпар» с треугольным крылом"></div>
+                <div class="slide__text">
+                  <h2>Тулпар</h2>
+                  <p>Суборбитальный космоплан. Взлетает с обычной полосы, поднимается за линию Кармана и планирует обратно, как планёр.</p>
+                  <dl class="specs">
+                    <div><dt>Экипаж</dt><dd>2 пилота и 6 пассажиров</dd></div>
+                    <div><dt>Потолок</dt><dd>105 км</dd></div>
+                    <div><dt>Невесомость</dt><dd>4 минуты</dd></div>
+                    <div><dt>Маршрут</dt><dd>Суборбитальный прыжок</dd></div>
+                  </dl>
+                </div>
+              </article>
+              <article class="slide" data-name="Самрук">
+                <div class="slide__art"><img src="img/samruk.svg" width="480" height="260" alt="Орбитальный корабль «Самрук» с солнечными панелями"></div>
+                <div class="slide__text">
+                  <h2>Самрук</h2>
+                  <p>Орбитальный корабль. Доставляет на станцию «Сарыарка» и возвращает спускаемую капсулу в степь под парашютом.</p>
+                  <dl class="specs">
+                    <div><dt>Экипаж</dt><dd>1 командир и 4 пассажира</dd></div>
+                    <div><dt>Орбита</dt><dd>400 км</dd></div>
+                    <div><dt>Автономность</dt><dd>до 10 дней</dd></div>
+                    <div><dt>Маршруты</dt><dd>Три витка, станция</dd></div>
+                  </dl>
+                </div>
+              </article>
+              <article class="slide" data-name="Байтерек">
+                <div class="slide__art"><img src="img/baiterek.svg" width="480" height="260" alt="Межпланетный корабль «Байтерек» с жилым кольцом"></div>
+                <div class="slide__text">
+                  <h2>Байтерек</h2>
+                  <p>Межпланетный корабль. Жилое кольцо вращается и создаёт привычную тяжесть, чтобы мышцы не слабели за месяцы пути.</p>
+                  <dl class="specs">
+                    <div><dt>Экипаж</dt><dd>6 человек и 12 пассажиров</dd></div>
+                    <div><dt>Дальность</dt><dd>до орбиты Марса</dd></div>
+                    <div><dt>Тяжесть в кольце</dt><dd>0,4 земной</dd></div>
+                    <div><dt>Маршруты</dt><dd>Луна и Марс</dd></div>
+                  </dl>
+                </div>
+              </article>
+            </div>
+          </div>
+          <div class="slider__nav">
+            <button class="slider__btn" type="button" data-dir="prev" aria-label="Предыдущий корабль">←</button>
+            <div class="slider__dots"></div>
+            <button class="slider__btn" type="button" data-dir="next" aria-label="Следующий корабль">→</button>
+          </div>
+          <p class="slider__status visually-hidden" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tint">
+      <div class="container">
+        <h2 data-reveal>Что внутри «Байтерека»</h2>
+        <p class="lead" data-reveal>Наведите курсор на карточку: она наклонится, как иллюминатор при манёвре.</p>
+        <div class="grid-3" style="margin-top:2rem">
+          <div class="tilt" data-reveal style="--d:0">
+            <div class="tilt__card">
+              <svg class="tilt__icon" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><rect x="8" y="14" width="40" height="30" rx="6"/><circle cx="28" cy="29" r="8"/><path d="M8 44v4M48 44v4"/></svg>
+              <h3>Каюта</h3>
+              <p>Шесть квадратных метров, спальный мешок на липучках и собственный иллюминатор диаметром сорок сантиметров.</p>
+            </div>
+          </div>
+          <div class="tilt" data-reveal style="--d:1">
+            <div class="tilt__card">
+              <svg class="tilt__icon" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M28 48V24M28 34c-10 0-14-6-14-14 9 0 14 5 14 14zM28 28c0-9 5-14 14-14 0 9-5 14-14 14zM16 48h24"/></svg>
+              <h3>Оранжерея</h3>
+              <p>Салат, редис и карликовая пшеница под фиолетовыми лампами. Свежая зелень на столе уже на третьей неделе пути.</p>
+            </div>
+          </div>
+          <div class="tilt" data-reveal style="--d:2">
+            <div class="tilt__card">
+              <svg class="tilt__icon" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 40a22 22 0 0 1 44 0zM28 18v22M14 24l6 16M42 24l-6 16M6 46h44"/></svg>
+              <h3>Купол</h3>
+              <p>Семь окон в носу корабля. Здесь встречают восход Земли, пьют чай из пакетов и молчат.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2 data-reveal>Сравнение кораблей</h2>
+        <div class="table-wrap" data-reveal tabindex="0" role="region" aria-label="Таблица сравнения кораблей">
+          <table class="table">
+            <thead>
+              <tr><th scope="col">Параметр</th><th scope="col">Тулпар</th><th scope="col">Самрук</th><th scope="col">Байтерек</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Тип</th><td>Космоплан</td><td>Орбитальный корабль</td><td>Межпланетный корабль</td></tr>
+              <tr><th scope="row">Пассажиров</th><td>6</td><td>4</td><td>12</td></tr>
+              <tr><th scope="row">Самый долгий рейс</th><td>2 часа</td><td>7 дней</td><td>900 дней</td></tr>
+              <tr><th scope="row">Подготовка</th><td>2 дня</td><td>от 1 недели</td><td>от 6 недель</td></tr>
+              <tr><th scope="row">Посадка</th><td>На полосу</td><td>Под парашютом</td><td>Челнок с орбиты</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="actions">
+          <a class="btn btn--primary" href="tours.html">Смотреть маршруты</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__in">
+        <div>
+          <a class="logo" href="index.html" aria-label="ORBITA, на главную">
+            <svg class="logo__mark" viewBox="0 0 40 40" aria-hidden="true">
+          <circle cx="20" cy="20" r="9" fill="#35c9da"/>
+          <path d="M11.6 23.2a9 9 0 0 0 16.8 0 12 12 0 0 1-16.8 0z" fill="#12142e" opacity=".3"/>
+          <g transform="rotate(-24 20 20)">
+            <ellipse cx="20" cy="20" rx="18" ry="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+            <circle r="2.8" fill="#f7c948">
+              <animateMotion dur="7s" repeatCount="indefinite" path="M38 20a18 6.5 0 1 1-36 0a18 6.5 0 1 1 36 0"/>
+            </circle>
+          </g>
+        </svg>
+            <span class="logo__word">ORBITA</span>
+          </a>
+          <p class="footer__note">Бюро космических путешествий. Старты с космодрома Байконур.</p>
+        </div>
+        <div>
+          <h2>Разделы</h2>
+          <ul>
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="tours.html">Маршруты</a></li>
+          <li><a href="fleet.html">Флот</a></li>
+          <li><a href="training.html">Подготовка</a></li>
+          <li><a href="contacts.html">Контакты</a></li>
+          <li><a href="passport.html">Бортовой паспорт</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Связь</h2>
+          <ul>
+            <li>Кызылординская область, Байконур</li>
+            <li><a href="mailto:start@orbita.example">start@orbita.example</a></li>
+            <li><a href="contacts.html">Оставить заявку</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="footer__copy">© 2026 ORBITA. Учебный проект по дисциплине «Дизайн и анимация сайтов». Маршруты, цены и корабли вымышлены.</p>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/fleet.js"></script>
+</body>
+</html>

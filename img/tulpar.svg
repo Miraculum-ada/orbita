@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 260" role="img" aria-label="Космоплан «Тулпар»">
+  <!-- след -->
+  <path d="M20 168h110" stroke="#35c9da" stroke-width="6" stroke-linecap="round" opacity=".35"/>
+  <path d="M44 150h70" stroke="#f7c948" stroke-width="4" stroke-linecap="round" opacity=".5"/>
+  <!-- хвост -->
+  <path d="M150 128 118 56h34l52 70z" fill="#35c9da"/>
+  <!-- крыло дальнее -->
+  <path d="M230 150 150 92h60l110 52z" fill="#8f97c9"/>
+  <!-- фюзеляж -->
+  <path d="M118 150c0-18 30-28 90-30l150-4c50 0 92 18 104 34-12 16-54 30-104 30H208c-60 0-90-12-90-30z" fill="#f4f6fb"/>
+  <path d="M118 150c0 18 30 30 90 30h150c50 0 92-14 104-30-40 8-100 12-180 12-70 0-130-4-164-12z" fill="#c9cfe6"/>
+  <!-- нос -->
+  <path d="M400 122c30 6 52 16 62 28-10 4-26 6-44 6z" fill="#f7c948"/>
+  <!-- кабина -->
+  <path d="M372 126c14 2 26 6 36 12h-44z" fill="#12142e"/>
+  <!-- иллюминаторы -->
+  <g fill="#12142e" stroke="#35c9da" stroke-width="3">
+    <circle cx="230" cy="142" r="8"/><circle cx="262" cy="141" r="8"/><circle cx="294" cy="140" r="8"/><circle cx="326" cy="139" r="8"/>
+  </g>
+  <!-- крыло ближнее -->
+  <path d="M190 164h150l-150 62h-60z" fill="#35c9da"/>
+  <path d="M190 164h150l-34 14H176z" fill="#12142e" opacity=".18"/>
+  <!-- двигатель -->
+  <path d="M118 138h-14l-8 12 8 12h14z" fill="#3a3f78"/>
+  <path d="M96 150 60 140v20z" fill="#f7c948"/>
+</svg>
